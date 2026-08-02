@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+.DS_Store
+*.local
+.vite
+*.log
+
+# Local editor / harness tooling (may contain machine-specific paths)
+.claude
+
+# Original single-file prototype, superseded by src/.
+# Kept locally as a personal backup; excluded because it contains private
+# candidate details (name, exam date, test centre).
+cc_mock_exam.jsx

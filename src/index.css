@@ -1,0 +1,164 @@
+/* ── Theme tokens ─────────────────────────────────────────────────────────
+   Dark is the default. A `data-theme="light"` attribute on <html> flips them.
+   Components read these via var(--token) so the whole app re-themes at once.
+
+   NOTE: do not add a CSS `transition` to a var()-driven background on <body>.
+   Chromium pins the old computed value instead of interpolating, which leaves
+   the page background stuck on the previous theme. */
+:root {
+  --bg: #0a0e1a;
+  --bg-glow: #101a33;
+  --panel: #111827;
+  --panel-2: #0f172a;
+  --border: #1e293b;
+  --border-2: #334155;
+  --text: #e2e8f0;
+  --text-bright: #f1f5f9;
+  --text-soft: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --text-dimmer: #475569;
+  --accent: #22d3ee;
+  --accent-ink: #06131a;
+  --good: #10b981;
+  --good-bg: #052e22;
+  --good-text: #6ee7b7;
+  --bad: #ef4444;
+  --bad-bg: #3b0a0a;
+  --bad-text: #fca5a5;
+  --warn: #f59e0b;
+  --select-bg: #16304f;
+  --select-border: #3b82f6;
+  --select-text: #93c5fd;
+  --hover-bg: #18212f;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="light"] {
+  --bg: #eef2f7;
+  --bg-glow: #dde6f2;
+  --panel: #ffffff;
+  --panel-2: #f8fafc;
+  --border: #d7dfea;
+  --border-2: #b6c2d3;
+  --text: #1e293b;
+  --text-bright: #0f172a;
+  --text-soft: #334155;
+  --text-muted: #52627a;
+  --text-dim: #64748b;
+  --text-dimmer: #8494a8;
+  --accent: #0e7490;
+  --accent-ink: #ffffff;
+  --good: #047857;
+  --good-bg: #d9f7ea;
+  --good-text: #04543c;
+  --bad: #dc2626;
+  --bad-bg: #fdE3e3;
+  --bad-text: #8f1616;
+  --warn: #b45309;
+  --select-bg: #dbeafe;
+  --select-border: #2563eb;
+  --select-text: #14346e;
+  --hover-bg: #f1f5f9;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 28px -16px rgba(15, 23, 42, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100vh;
+}
+
+body {
+  background-color: var(--bg);
+  /* Soft corner glow gives the flat page a bit of depth without cost. */
+  background-image: radial-gradient(900px 500px at 50% -10%, var(--bg-glow), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", "Cascadia Mono", "Roboto Mono",
+    Menlo, Consolas, "Courier New", monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Visible, consistent keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Numeric readouts (timers, scores) keep a fixed width so they don't jitter. */
+[data-tabular] {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Subtle entrance for each new question / screen. */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.28s ease-out both;
+}
+
+/* Scrollbar tuned to the palette (WebKit + Firefox). */
+* {
+  scrollbar-color: var(--border-2) transparent;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-2);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dimmer);
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
