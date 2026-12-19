@@ -1,3 +1,5 @@
+<img src="./.github/signal.svg" width="100%" alt="ISC2 CC Simulator — Adaptive exams  /  Domain practice" />
+
 # ISC2 CC Exam Simulator
 
 [![Deploy to GitHub Pages](https://github.com/MRG-Hazmatz/isc2-cc-exam-simulator/actions/workflows/deploy.yml/badge.svg)](https://github.com/MRG-Hazmatz/isc2-cc-exam-simulator/actions/workflows/deploy.yml)
@@ -116,3 +118,7 @@ This is an **independent, unofficial** study tool. It is **not affiliated with, 
 ## License
 
 [MIT](LICENSE) © 2026 Hrithik Rayapati
+
+---
+
+<sub>[MRG-Hazmatz](https://github.com/MRG-Hazmatz) &nbsp; / &nbsp; [GRC ISO Auditor](https://github.com/MRG-Hazmatz/grc-auditor) &nbsp; · &nbsp; [DPlearn](https://github.com/MRG-Hazmatz/dplearn) &nbsp; · &nbsp; [CC Simulator](https://github.com/MRG-Hazmatz/isc2-cc-exam-simulator)</sub>
